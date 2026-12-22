@@ -60,9 +60,7 @@ test('Telcel preview toggles the promotional data breakdown without affecting Ba
   el['show-promotional'].checked = true;
   el['show-promotional'].emit('change');
   assert.equal(el['promo-breakdown'].hidden, false);
-  assert.match(el['promo-breakdown'].innerHTML, /Datos del plan/);
-  assert.match(el['promo-breakdown'].innerHTML, /Datos promocionales/);
-  assert.match(el['promo-breakdown'].innerHTML, /2.5 GB/);
+  assert.match(el['promo-breakdown'].textContent, /Plan 4.6\/5.0 GB · Promo 0.0\/2.5 GB/);
 
   el.carrier.value = 'bait'; el.carrier.emit('change');
   assert.equal(el['promo-option'].hidden, true);
