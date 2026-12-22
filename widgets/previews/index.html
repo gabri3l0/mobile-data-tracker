@@ -30,7 +30,7 @@
     .track { width: 112px; height: 7px; border-radius: 4px; overflow: hidden; background: var(--track, #2c2c30); margin: 4px auto 0; }
     .fill { height: 100%; background: var(--accent, #ff453a); border-radius: inherit; }
     .percentage { text-align: center; margin-top: 3px; font-size: 9px; line-height: 11px; color: var(--secondary, #929298); }
-    .promo-breakdown { margin-top: 5px; font-size: 6px; line-height: 8px; color: var(--secondary, #929298); }
+    .promo-breakdown { margin: 5px 0 4px; padding-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, .15); font-size: 8px; line-height: 10px; color: var(--secondary, #929298); }
     .promo-row { margin-top: 3px; }
     .promo-heading { color: var(--primary, #fff); }
     .promo-meta { display: flex; justify-content: space-between; gap: 4px; }
@@ -391,18 +391,9 @@ function render() {
   if (!isBait && $("show-promotional").checked && data.promotional_data) {
     const promo = data.promotional_data;
     const toGB = (amount, unit) => unit === "MB" ? amount / 1000 : amount;
-    const rows = [
-      { label: "Datos del plan",
-        total: Math.max(0, toGB(data.total_data, data.total_unit) - toGB(promo.total_data, promo.total_unit)),
-        used: Math.max(0, toGB(data.used_data, data.used_unit) - toGB(promo.used_data, promo.used_unit)),
-        remaining: Math.max(0, toGB(data.remaining_data, data.remaining_unit) - toGB(promo.remaining_data, promo.remaining_unit)) },
-      { label: "Datos promocionales", total: toGB(promo.total_data, promo.total_unit),
-        used: toGB(promo.used_data, promo.used_unit), remaining: toGB(promo.remaining_data, promo.remaining_unit) },
-    ];
-    $("promo-breakdown").innerHTML = rows.map(row => {
-      const percent = row.total > 0 ? Math.min(100, Math.max(0, row.used / row.total * 100)) : 0;
-      return `<div class="promo-row"><div class="promo-meta"><span class="promo-heading">${row.label}</span><span>${row.used.toFixed(1)} / ${row.total.toFixed(1)} GB usados</span></div><div class="promo-track"><div class="promo-fill" style="width:${percent}%"></div></div><div>${row.remaining.toFixed(1)} GB disponibles</div></div>`;
-    }).join("");
+    const planTotal = Math.max(0, toGB(data.total_data, data.total_unit) - toGB(promo.total_data, promo.total_unit));
+    const planUsed = Math.max(0, toGB(data.used_data, data.used_unit) - toGB(promo.used_data, promo.used_unit));
+    $("promo-breakdown").textContent = `Plan ${planUsed.toFixed(1)}/${planTotal.toFixed(1)} GB · Promo ${toGB(promo.used_data, promo.used_unit).toFixed(1)}/${toGB(promo.total_data, promo.total_unit).toFixed(1)} GB`;
     $("promo-breakdown").hidden = false;
   }
   $("warning").hidden = !["stale", "update"].includes(state);

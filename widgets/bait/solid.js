@@ -419,6 +419,16 @@ function addExecutionTime(widget) {
   addText(widget, `Última ejecución · ${formatRunTime(RUN_AT)}`, Font.systemFont(8), COLORS.muted);
 }
 
+function drawDivider(width) {
+  const context = new DrawContext();
+  context.size = new Size(width, 1);
+  context.opaque = false;
+  context.respectScreenScale = true;
+  context.setFillColor(new Color(COLORS.muted, 0.25));
+  context.fillRect(new Rect(0, 0, width, 1));
+  return context.getImage();
+}
+
 function drawProgressBar(percentage) {
   const context = new DrawContext();
   context.size = new Size(BAR_WIDTH, BAR_HEIGHT);

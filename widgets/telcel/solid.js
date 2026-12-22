@@ -749,6 +749,16 @@ function addExecutionTime(widget) {
   addText(widget, `Última ejecución · ${formatRunTime(RUN_AT)}`, Font.systemFont(8), COLORS.muted);
 }
 
+function drawDivider(width) {
+  const context = new DrawContext();
+  context.size = new Size(width, 1);
+  context.opaque = false;
+  context.respectScreenScale = true;
+  context.setFillColor(new Color(COLORS.muted, 0.25));
+  context.fillRect(new Rect(0, 0, width, 1));
+  return context.getImage();
+}
+
 function drawProgressBar(percentage) {
   const context = new DrawContext();
   context.size = new Size(BAR_WIDTH, BAR_HEIGHT);
@@ -891,34 +901,21 @@ function createWidget({ data, updateFailed, setupRequired = false, updateAvailab
     addText(widget, `${Math.round(clampPercentage(data.used_percentage))}% utilizado`, Font.systemFont(9), COLORS.muted).centerAlignText();
   }
   if (data.promotional_data) {
-    widget.addSpacer(4);
+    widget.addSpacer(3);
     const promo = data.promotional_data;
     const toGB = (amount, unit) => unit === "MB" ? amount / 1000 : amount;
     const formatAmount = amount => formatGB(Math.max(0, amount));
-    const rows = [
-      {
-        label: "Datos del plan",
-        total: Math.max(0, toGB(data.total_data, data.total_unit) - toGB(promo.total_data, promo.total_unit)),
-        used: Math.max(0, toGB(data.used_data, data.used_unit) - toGB(promo.used_data, promo.used_unit)),
-        remaining: Math.max(0, toGB(data.remaining_data, data.remaining_unit) - toGB(promo.remaining_data, promo.remaining_unit)),
-      },
-      {
-        label: "Datos promocionales",
-        total: toGB(promo.total_data, promo.total_unit),
-        used: toGB(promo.used_data, promo.used_unit),
-        remaining: toGB(promo.remaining_data, promo.remaining_unit),
-      },
-    ];
-    for (const row of rows) {
-      widget.addSpacer(2);
-      addText(widget, `${row.label} · ${formatAmount(row.used)} / ${formatAmount(row.total)} GB usados`, Font.systemFont(7), COLORS.text);
-      const bar = widget.addStack();
-      bar.addSpacer();
-      const progress = bar.addImage(drawProgressBar(row.total > 0 ? row.used / row.total * 100 : 0));
-      progress.imageSize = new Size(BAR_WIDTH, 4);
-      bar.addSpacer();
-      addText(widget, `${formatAmount(row.remaining)} GB disponibles`, Font.systemFont(7), COLORS.muted);
-    }
+    const planTotal = Math.max(0, toGB(data.total_data, data.total_unit) - toGB(promo.total_data, promo.total_unit));
+    const planUsed = Math.max(0, toGB(data.used_data, data.used_unit) - toGB(promo.used_data, promo.used_unit));
+    const promoTotal = toGB(promo.total_data, promo.total_unit);
+    const promoUsed = toGB(promo.used_data, promo.used_unit);
+    addText(widget, `Plan ${formatAmount(planUsed)}/${formatAmount(planTotal)} GB · Promo ${formatAmount(promoUsed)}/${formatAmount(promoTotal)} GB`, Font.systemFont(9), COLORS.muted).centerAlignText();
+    widget.addSpacer(4);
+    const divider = widget.addStack();
+    divider.addSpacer();
+    const line = divider.addImage(drawDivider(BAR_WIDTH));
+    line.imageSize = new Size(BAR_WIDTH, 1);
+    divider.addSpacer();
   }
   widget.addSpacer();
   if (data.expiration_date !== null) {

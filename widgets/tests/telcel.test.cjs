@@ -59,13 +59,11 @@ for (const design of ['solid', 'image']) {
     });
     hooks.createWidget({ data });
     assert.equal(state.texts.includes('PROMO 50% DE DATOS UPSELL CONTROLADO LIBRE'), false);
-    assert.ok(state.texts.some(value => value.includes('Datos del plan')));
-    assert.ok(state.texts.some(value => value.includes('Datos promocionales')));
-    assert.ok(state.texts.some(value => value.includes('2.5 GB disponibles')));
+    assert.ok(state.texts.includes('Plan 5.0/20.0 GB · Promo 0.0/2.5 GB'));
     const withoutPromotion = hooks.parseUsage(homeResponse());
     state.texts.length = 0;
     hooks.createWidget({ data: withoutPromotion });
-    assert.equal(state.texts.some(value => value.includes('Datos promocionales')), false);
+    assert.equal(state.texts.some(value => value.includes('Promo ')), false);
   });
 
   test(`${design}: old GB cache migrates to explicit values and units`, async () => {
