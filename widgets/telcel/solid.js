@@ -749,6 +749,16 @@ function addExecutionTime(widget) {
   addText(widget, `Última ejecución · ${formatRunTime(RUN_AT)}`, Font.systemFont(8), COLORS.muted);
 }
 
+function drawDivider(width) {
+  const context = new DrawContext();
+  context.size = new Size(width, 1);
+  context.opaque = false;
+  context.respectScreenScale = true;
+  context.setFillColor(new Color(COLORS.muted, 0.25));
+  context.fillRect(new Rect(0, 0, width, 1));
+  return context.getImage();
+}
+
 function drawProgressBar(percentage) {
   const context = new DrawContext();
   context.size = new Size(BAR_WIDTH, BAR_HEIGHT);
@@ -899,7 +909,13 @@ function createWidget({ data, updateFailed, setupRequired = false, updateAvailab
     const planUsed = Math.max(0, toGB(data.used_data, data.used_unit) - toGB(promo.used_data, promo.used_unit));
     const promoTotal = toGB(promo.total_data, promo.total_unit);
     const promoUsed = toGB(promo.used_data, promo.used_unit);
-    addText(widget, `Plan ${formatAmount(planUsed)}/${formatAmount(planTotal)} GB · Promo ${formatAmount(promoUsed)}/${formatAmount(promoTotal)} GB`, Font.systemFont(7), COLORS.muted).centerAlignText();
+    addText(widget, `Plan ${formatAmount(planUsed)}/${formatAmount(planTotal)} GB · Promo ${formatAmount(promoUsed)}/${formatAmount(promoTotal)} GB`, Font.systemFont(9), COLORS.muted).centerAlignText();
+    widget.addSpacer(4);
+    const divider = widget.addStack();
+    divider.addSpacer();
+    const line = divider.addImage(drawDivider(BAR_WIDTH));
+    line.imageSize = new Size(BAR_WIDTH, 1);
+    divider.addSpacer();
   }
   widget.addSpacer();
   if (data.expiration_date !== null) {
