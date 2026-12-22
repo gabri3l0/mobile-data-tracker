@@ -94,6 +94,6 @@ for (const design of ['solid', 'image']) {
     const { hooks, state } = await loadWidget(design, { queue, discoveryQueue: discovery() });
     await assert.rejects(hooks.fetchUsage(CREDENTIALS), error => error.code === 'token_http_401');
     assert.equal(state.discoveryRequests.length, 2);
-    assert.deepEqual(state.requests.map(request => new URL(request.url).pathname), ['/login', '/security/1.0.0/v2/token', '/sso/revoke']);
+    assert.deepEqual(state.requests.map(request => new URL(request.url).pathname), ['/login', '/security/1.0.0/v2/token', '/oid-authorize-prod/revoke']);
   });
 }

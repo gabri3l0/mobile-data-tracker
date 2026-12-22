@@ -108,7 +108,7 @@ even when the response also contains Telcel's `error: "Seccessful"` marker.
 defaults observed in Telcel's web bundle; both steps use the same pair.
 
 Both flows then exchange the SSO token for `token:b2f`, fetch consumption, parse
-the reading, and attempt `/sso/revoke` in `finally`. Once a session token exists,
+the reading, and attempt `/oid-authorize-prod/revoke` in `finally`. Once a session token exists,
 exchange, consumption, or parser failures do **not** restart authentication.
 The CLI and API share this behavior; widget scripts are unchanged. URLs and
 scope are defined in `src/providers/telcel/config.py` and the OIDC module.
