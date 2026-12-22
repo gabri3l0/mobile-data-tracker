@@ -516,7 +516,7 @@ async function fetchUsage(credentials) {
   } finally {
     debugLog("Cierre de sesión SSO.");
     try {
-      await requestText("https://dev.smapps.mx:9000/sso/revoke", "logout", {
+      await requestText("https://www.mitelcel.com/oid-authorize-prod/revoke", "logout", {
         method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: formBody({ token: ssoToken, token_type: "revoke" }), timeoutSeconds: 5,
       });

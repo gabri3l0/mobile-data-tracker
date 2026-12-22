@@ -102,8 +102,8 @@ async function loadWidget(design, options = {}) {
     constructor(url) { this.url = url; this.method = 'GET'; this.headers = {}; }
     async reply(kind) {
       const isVersion = this.url === 'https://gabri3l0.github.io/mobile-data-tracker/widgets/version.json';
-      const isOidc = this.url.startsWith('https://www.mitelcel.com/oid-authorize-prod/');
-      const isDiscovery = !isOidc && this.url.startsWith('https://www.mitelcel.com/');
+      const isOidc = /^https:\/\/www\.mitelcel\.com\/oid-authorize-prod\/(authorize|token)/.test(this.url);
+      const isDiscovery = !isOidc && this.url.startsWith('https://www.mitelcel.com/') && !this.url.startsWith('https://www.mitelcel.com/oid-authorize-prod/revoke');
       const requests = isVersion ? state.versionRequests : isOidc ? state.oidcRequests : isDiscovery ? state.discoveryRequests : state.requests;
       requests.push({ url: this.url, method: this.method, headers: this.headers,
         body: this.body, timeout: this.timeoutInterval, onRedirect: this.onRedirect, kind });

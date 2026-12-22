@@ -227,7 +227,7 @@ for (const design of ['solid', 'image']) {
       last_updated: '2026-12-30T14:35:00', total_data: 20, total_unit: 'GB', used_data: 5, used_unit: 'GB', remaining_data: 15, remaining_unit: 'GB',
       used_percentage: 25, remaining_percentage: 75,
     });
-    assert.deepEqual(state.requests.map(r => new URL(r.url).pathname), ['/login', '/security/1.0.0/v2/token', '/api/components/flow/home', '/sso/revoke']);
+    assert.deepEqual(state.requests.map(r => new URL(r.url).pathname), ['/login', '/security/1.0.0/v2/token', '/api/components/flow/home', '/oid-authorize-prod/revoke']);
     const login = new URLSearchParams(state.requests[0].body);
     assert.equal(login.get('username'), CREDENTIALS.phone);
     assert.equal(login.get('telcel-pass'), CREDENTIALS.password);
@@ -253,7 +253,7 @@ for (const design of ['solid', 'image']) {
         assert.equal(error.message.includes('private'), false);
         return true;
       });
-      assert.equal(new URL(state.requests.at(-1).url).pathname, '/sso/revoke');
+      assert.equal(new URL(state.requests.at(-1).url).pathname, '/oid-authorize-prod/revoke');
     });
   }
 

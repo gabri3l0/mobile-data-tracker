@@ -159,7 +159,7 @@ for (const design of ['solid', 'image']) {
         exchange: 'token_http_401', home: 'usage_http_503', parser: 'usage_data',
       }[phase]);
       assert.equal(state.oidcRequests.length, 2);
-      assert.equal(new URL(state.requests.at(-1).url).pathname, '/sso/revoke');
+      assert.equal(new URL(state.requests.at(-1).url).pathname, '/oid-authorize-prod/revoke');
       assert.equal(new URLSearchParams(state.requests.at(-1).body).get('token'), sso);
     });
   }
@@ -196,6 +196,6 @@ for (const design of ['solid', 'image']) {
     const { hooks, state } = await loadWidget(design, { queue });
     await assert.rejects(hooks.fetchUsage(CREDENTIALS), e => e.code === 'token_http_401');
     assert.equal(state.oidcRequests.length, 0);
-    assert.equal(new URL(state.requests.at(-1).url).pathname, '/sso/revoke');
+    assert.equal(new URL(state.requests.at(-1).url).pathname, '/oid-authorize-prod/revoke');
   });
 }
